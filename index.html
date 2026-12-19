@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
+  <title>Free Freelance Hourly Rate &amp; Quarterly Tax Calculator (2026 · 100% Local)</title>
+  <meta name="description" content="Stop undercharging by 35%+. Free client-side freelance hourly rate, day rate, 1099 quarterly tax reserve, and reverse client-offer audit calculator — 100% private in your browser with 1-click proposal email generator." />
+  <link rel="canonical" href="https://wei1212wei.github.io/freelance-rate-calculator/" />
+  <meta property="og:title" content="Free Freelance Hourly Rate &amp; Quarterly Tax Calculator (2026)" />
+  <meta property="og:description" content="Calculate your real freelance hourly rate, day rate, quarterly tax reserve, and audit flat-fee client offers 100% locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wei1212wei.github.io/freelance-rate-calculator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freelance Hourly Rate & Quarterly Tax Calculator (2026)",
+    "url": "https://wei1212wei.github.io/freelance-rate-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --surface:#111827; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#14b8a6; --amber:#f59e0b; --rose:#f43f5e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .topbar { background:#020617; border-bottom:1px solid #1e293b; padding:10px 16px; font-size:13px; }
+    .topbar-inner { max-width:1160px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:center; }
+    .topbar a { color:#cbd5e1; text-decoration:none; font-weight:600; margin-right:12px; }
+    .topbar a:hover, .topbar a.active { color:#5eead4; }
+    .wrap { max-width:1160px; margin:0 auto; padding:26px 16px 64px; }
+    .hero { margin-bottom:22px; }
+    .badge { display:inline-block; background:#134e4a; color:#5eead4; border:1px solid #0f766e; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.6vw,34px); letter-spacing:-0.02em; }
+    .sub { margin:0; color:var(--muted); max-width:780px; font-size:15px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 16px; }
+    .tab-btn { background:var(--surface); color:#cbd5e1; border:1px solid var(--border); padding:9px 16px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; }
+    .tab-btn.active { background:var(--accent); color:#042f2e; border-color:var(--accent); }
+    .grid { display:grid; grid-template-columns:420px 1fr; gap:20px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:16px; }
+    .panel h2 { margin:0 0 12px; font-size:16px; color:#5eead4; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    label.f { display:block; font-size:12.5px; font-weight:700; color:#cbd5e1; margin-top:10px; }
+    input[type="number"], input[type="text"], select, textarea { width:100%; margin-top:4px; padding:9px 11px; background:#0f172a; color:#f8fafc; border:1px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; }
+    input:focus, select:focus, textarea:focus { outline:2px solid var(--accent); border-color:transparent; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:14px; }
+    @media (max-width:560px) { .kpi-grid { grid-template-columns:1fr; } }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .kpi.primary { border-color:var(--accent); background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); }
+    .kpi-lbl { font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:#94a3b8; font-weight:700; }
+    .kpi-val { font-size:28px; font-weight:900; color:#fff; margin-top:3px; }
+    .kpi.primary .kpi-val { color:#5eead4; }
+    .kpi-sub { font-size:12px; color:#cbd5e1; margin-top:3px; }
+    .alert { background:#450a0a; border:1px solid #9f1239; color:#fecdd3; border-radius:12px; padding:12px 15px; font-size:13.5px; margin-bottom:14px; }
+    .breakdown { width:100%; border-collapse:collapse; font-size:13.5px; }
+    .breakdown td { padding:8px 4px; border-bottom:1px solid #1e293b; }
+    .breakdown td:last-child { text-align:right; font-weight:700; color:#e2e8f0; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 15px; border-radius:9px; border:1px solid transparent; font-size:13.5px; font-weight:800; cursor:pointer; text-decoration:none; font-family:inherit; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    .btn-teal { background:var(--accent); color:#042f2e; }
+    .btn-outline { background:#0f172a; color:#e2e8f0; border-color:var(--border); }
+    .cta { background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); border:2px solid var(--amber); border-radius:14px; padding:18px 20px; margin-top:16px; }
+    .cta h3 { margin:0 0 6px; color:#fde68a; font-size:16.5px; }
+    .cta p { margin:0 0 12px; color:#e2e8f0; font-size:13.5px; }
+    .hidden { display:none !important; }
+    footer { margin-top:34px; padding-top:16px; border-top:1px solid #1e293b; color:var(--muted); font-size:12.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:#5eead4; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>LocalFirst Indie Studio · Free Zero-Backend Tools</strong>
+      <nav>
+        <a href="https://wei1212wei.github.io/?lang=en">🏠 All Free Tools</a>
+        <a href="https://wei1212wei.github.io/freelance-rate-calculator/" class="active">💰 Rate &amp; Tax Calc</a>
+        <a href="https://wei1212wei.github.io/freelance-invoice-pdf/">🧾 Invoice PDF</a>
+        <a href="https://wei1212wei.github.io/agents-md-generator/">🤖 AGENTS.md</a>
+        <a href="https://wei1212wei.github.io/ai-bug-prompt-builder/">🐞 Bug Prompt</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge">100% Browser-Local · Zero Sign-Up · 2026 Freelance Formula</div>
+      <h1>Freelance Hourly Rate &amp; Quarterly Tax Calculator</h1>
+      <p class="sub">Stop dividing your desired salary by 2,000 hours and undercharging by 35%–65%. Factor in self-employment taxes, non-billable sales/admin hours, vacation weeks, and overhead — or reverse-audit any flat-fee client offer in seconds.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" id="tabForward">1. Target Rate &amp; Quarterly Tax</button>
+      <button type="button" class="tab-btn" id="tabReverse">2. Audit a Client's Flat-Fee Offer</button>
+      <button type="button" class="tab-btn" id="tabEmail">3. 1-Click Proposal Quote Email</button>
+    </div>
+
+    <!-- MODE 1: FORWARD RATE -->
+    <section id="panelForward" class="grid">
+      <div class="panel">
+        <h2>Your Income, Tax &amp; Utilization Inputs</h2>
+        <label class="f">Country / Tax Preset
+          <select id="presetSelect"></select>
+        </label>
+        <div class="row2">
+          <label class="f">Target Net Take-Home / Yr
+            <input type="number" id="targetNet" value="80000" min="0" step="1000" />
+          </label>
+          <label class="f">Annual Overhead (Tools/Ins.)
+            <input type="number" id="overhead" value="6000" min="0" step="250" />
+          </label>
+        </div>
+        <div class="row2">
+          <label class="f">Effective Tax Rate (%)
+            <input type="number" id="taxPct" value="28" min="0" max="75" step="1" />
+          </label>
+          <label class="f">Profit / Slow-Month Buffer (%)
+            <input type="number" id="bufferPct" value="10" min="0" max="100" step="1" />
+          </label>
+        </div>
+        <div class="row2">
+          <label class="f">Working Weeks / Year
+            <input type="number" id="weeksYr" value="46" min="1" max="52" step="1" />
+          </label>
+          <label class="f">Total Work Hours / Week
+            <input type="number" id="hrsWk" value="35" min="1" max="80" step="1" />
+          </label>
+        </div>
+        <label class="f">Realistic Billable Utilization (%) — <em>most solos average 60%–70%</em>
+          <input type="number" id="billablePct" value="65" min="10" max="100" step="5" />
+        </label>
+      </div>
+
+      <div>
+        <div class="alert" id="underchargeAlert"></div>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-lbl">Minimum Billable Hourly Rate</div>
+            <div class="kpi-val" id="outHourly">$0</div>
+            <div class="kpi-sub" id="outBillableHrs">0 billable hrs/yr</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Recommended Day Rate (8h)</div>
+            <div class="kpi-val" id="outDay">$0</div>
+            <div class="kpi-sub" id="outWeekly">Weekly: $0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Quarterly Tax Reserve (Set Aside)</div>
+            <div class="kpi-val" id="outQTax">$0</div>
+            <div class="kpi-sub" id="outAnnualTax">Annual tax: $0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Monthly Retainer Target</div>
+            <div class="kpi-val" id="outMonthly">$0</div>
+            <div class="kpi-sub" id="outGross">Annual gross: $0</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Annual Financial Breakdown</h2>
+          <table class="breakdown">
+            <tbody>
+              <tr><td>Gross Revenue Required</td><td id="tblGross"></td></tr>
+              <tr><td>Business Overhead &amp; Software</td><td id="tblOverhead"></td></tr>
+              <tr><td>Estimated Annual Taxes</td><td id="tblTax"></td></tr>
+              <tr><td>True Net Take-Home (with Buffer)</td><td id="tblNet"></td></tr>
+              <tr><td>Naive Salary ÷ 2,000 hrs Trap</td><td id="tblNaive"></td></tr>
+            </tbody>
+          </table>
+          <div class="btn-row">
+            <button type="button" class="btn btn-teal" id="sendToEmailBtn">✉️ Build Proposal Email with This Rate</button>
+            <a class="btn btn-outline" href="https://wei1212wei.github.io/freelance-invoice-pdf/">🧾 Create Free Invoice PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 2: REVERSE OFFER AUDIT -->
+    <section id="panelReverse" class="grid hidden">
+      <div class="panel">
+        <h2>Audit a Client's Flat-Fee Offer</h2>
+        <div class="row2">
+          <label class="f">Client's Offered Fee
+            <input type="number" id="revFee" value="3000" min="0" step="100" />
+          </label>
+          <label class="f">Core Build Hours
+            <input type="number" id="revHours" value="30" min="1" step="1" />
+          </label>
+        </div>
+        <div class="row2">
+          <label class="f">Hidden Meetings / Revisions (%)
+            <input type="number" id="revAdminPct" value="25" min="0" max="100" step="5" />
+          </label>
+          <label class="f">Direct Project Expenses
+            <input type="number" id="revExpenses" value="150" min="0" step="25" />
+          </label>
+        </div>
+        <label class="f">Effective Tax Rate (%)
+          <input type="number" id="revTaxPct" value="28" min="0" max="75" step="1" />
+        </label>
+      </div>
+
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-lbl">Real Net Take-Home / Hour</div>
+            <div class="kpi-val" id="revRealHourly">$0</div>
+            <div class="kpi-sub" id="revNominalSub">Nominal rate before tax/admin: $0/hr</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Net Cash You Actually Keep</div>
+            <div class="kpi-val" id="revNet">$0</div>
+            <div class="kpi-sub" id="revTaxSub">Tax reserve to set aside: $0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">True Hours Spent (w/ Admin)</div>
+            <div class="kpi-val" id="revRealHrs">0h</div>
+            <div class="kpi-sub">Includes calls, emails &amp; revisions</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Recommended 50% Deposit</div>
+            <div class="kpi-val" id="revDeposit">$0</div>
+            <div class="kpi-sub">Collect upfront before starting work</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: PROPOSAL EMAIL -->
+    <section id="panelEmail" class="grid hidden">
+      <div class="panel">
+        <h2>Proposal &amp; Deposit Email Settings</h2>
+        <label class="f">Client Name / Company
+          <input type="text" id="emClient" value="Acme Product Team" />
+        </label>
+        <label class="f">Project Name
+          <input type="text" id="emProject" value="Marketing Site Redesign & Launch" />
+        </label>
+        <div class="row2">
+          <label class="f">Hourly Rate Used
+            <input type="number" id="emRate" value="123" min="0" step="1" />
+          </label>
+          <label class="f">Estimated Hours
+            <input type="number" id="emHours" value="30" min="1" step="1" />
+          </label>
+        </div>
+        <label class="f">Upfront Deposit (%)
+          <input type="number" id="emDeposit" value="50" min="10" max="100" step="5" />
+        </label>
+      </div>
+
+      <div class="panel">
+        <h2>Copy-Paste Fixed-Fee Proposal Email</h2>
+        <textarea id="emailOutput" rows="13" readonly></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-teal" id="copyEmailBtn">📋 Copy Proposal Email</button>
+          <span id="copyStatus" style="font-size:13px;color:#5eead4;align-self:center;"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta">
+      <h3>⚡ Protect Your Rate &amp; Get Paid On Time — $3.75 Impulse Kit (25% Off with code LAUNCH25)</h3>
+      <p>Grab the <strong>2026 Freelance Get-Paid-Fast Kit</strong>: editable <strong>Word Contract &amp; SOW</strong> (deposit, kill-fee &amp; IP-on-payment clauses), <strong>Excel Invoice &amp; Quarterly Tax Tracker</strong> with live overdue formulas, <strong>20 Late-Payment &amp; Scope-Creep Email Scripts</strong>, plus this offline calculator — <strong>$3.75 one-time ($5 list)</strong>, zero subscriptions.</p>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn btn-amber" href="https://weiwave3.gumroad.com/l/freelance-fast-pay/LAUNCH25" target="_blank" rel="noopener">Get the Get-Paid-Fast Kit — $3.75 (25% Off)</a>
+        <a class="btn btn-outline" href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener">🎁 Free $0+ Indie Starter Pack</a>
+        <a class="btn btn-outline" href="https://wei1212wei.github.io/freelance-invoice-pdf/">🧾 Free Zero-Watermark Invoice PDF</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>100% Client-Side &amp; Open Source (MIT) · No cookies, no backend, no data leaves your device.</span>
+      <span><a href="https://github.com/wei1212wei/freelance-rate-calculator" target="_blank" rel="noopener">GitHub Source</a> · <a href="https://wei1212wei.github.io/?lang=en">All 11 Free Tools</a></span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { TAX_PRESETS, calculateForwardRates, calculateReverseOffer, buildQuoteSummaryEmail } from './calc.js';
+
+    const $ = (id) => document.getElementById(id);
+    let currentSymbol = '$';
+
+    Object.entries(TAX_PRESETS).forEach(([key, cfg]) => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = cfg.label;
+      $('presetSelect').appendChild(opt);
+    });
+
+    function fmt(n) {
+      return `${currentSymbol}${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function updateForward() {
+      const res = calculateForwardRates({
+        targetNetAnnual: $('targetNet').value,
+        annualOverhead: $('overhead').value,
+        taxPct: $('taxPct').value,
+        weeksPerYear: $('weeksYr').value,
+        hoursPerWeek: $('hrsWk').value,
+        billablePct: $('billablePct').value,
+        profitBufferPct: $('bufferPct').value
+      });
+
+      $('outHourly').textContent = `${fmt(res.hourlyRate)}/hr`;
+      $('outBillableHrs').textContent = `${res.billableHours.toLocaleString()} billable hrs / ${res.totalWorkingHours.toLocaleString()} total hrs`;
+      $('outDay').textContent = fmt(res.dayRate);
+      $('outWeekly').textContent = `Weekly: ${fmt(res.weeklyRate)}`;
+      $('outQTax').textContent = fmt(res.quarterlyTaxReserve);
+      $('outAnnualTax').textContent = `Annual tax: ${fmt(res.estimatedAnnualTax)}`;
+      $('outMonthly').textContent = fmt(res.monthlyRetainer);
+      $('outGross').textContent = `Annual gross: ${fmt(res.grossRequired)}`;
+
+      $('tblGross').textContent = fmt(res.grossRequired);
+      $('tblOverhead').textContent = `-${fmt($('overhead').value)}`;
+      $('tblTax').textContent = `-${fmt(res.estimatedAnnualTax)}`;
+      $('tblNet').textContent = fmt(res.effectiveNetAnnual);
+      $('tblNaive').textContent = `${fmt(res.naiveHourly)}/hr`;
+
+      $('underchargeAlert').innerHTML = `<strong>Reality Check:</strong> Dividing your target take-home by 2,000 hours gives <strong>${fmt(res.naiveHourly)}/hr</strong> — which undercharges by <strong>~${res.underchargePct}%</strong> once taxes, overhead, and non-billable time are included.`;
+      return res;
+    }
+
+    function updateReverse() {
+      const res = calculateReverseOffer({
+        offeredFee: $('revFee').value,
+        estimatedHours: $('revHours').value,
+        adminOverheadPct: $('revAdminPct').value,
+        directExpenses: $('revExpenses').value,
+        taxPct: $('revTaxPct').value
+      });
+      $('revRealHourly').textContent = `${fmt(res.realNetHourly)}/hr`;
+      $('revNominalSub').textContent = `Nominal rate before tax/admin: ${fmt(res.nominalHourly)}/hr`;
+      $('revNet').textContent = fmt(res.netTakeHome);
+      $('revTaxSub').textContent = `Tax reserve to set aside: ${fmt(res.taxReserve)}`;
+      $('revRealHrs').textContent = `${res.totalRealHours}h`;
+      $('revDeposit').textContent = fmt(res.deposit50);
+    }
+
+    function updateEmail() {
+      $('emailOutput').value = buildQuoteSummaryEmail({
+        clientName: $('emClient').value,
+        projectName: $('emProject').value,
+        hourlyRate: $('emRate').value,
+        projectHours: $('emHours').value,
+        symbol: currentSymbol,
+        depositPct: $('emDeposit').value
+      });
+    }
+
+    function switchTab(mode) {
+      ['Forward', 'Reverse', 'Email'].forEach((m) => {
+        $('panel' + m).classList.toggle('hidden', m !== mode);
+        $('tab' + m).classList.toggle('active', m === mode);
+      });
+    }
+
+    $('presetSelect').addEventListener('change', () => {
+      const cfg = TAX_PRESETS[$('presetSelect').value] || TAX_PRESETS.us1099;
+      currentSymbol = cfg.symbol;
+      $('taxPct').value = cfg.taxPct;
+      $('revTaxPct').value = cfg.taxPct;
+      updateForward();
+      updateReverse();
+      updateEmail();
+    });
+
+    ['targetNet', 'overhead', 'taxPct', 'bufferPct', 'weeksYr', 'hrsWk', 'billablePct'].forEach((id) => {
+      $(id).addEventListener('input', updateForward);
+    });
+    ['revFee', 'revHours', 'revAdminPct', 'revExpenses', 'revTaxPct'].forEach((id) => {
+      $(id).addEventListener('input', updateReverse);
+    });
+    ['emClient', 'emProject', 'emRate', 'emHours', 'emDeposit'].forEach((id) => {
+      $(id).addEventListener('input', updateEmail);
+    });
+
+    $('tabForward').addEventListener('click', () => switchTab('Forward'));
+    $('tabReverse').addEventListener('click', () => switchTab('Reverse'));
+    $('tabEmail').addEventListener('click', () => { updateEmail(); switchTab('Email'); });
+
+    $('sendToEmailBtn').addEventListener('click', () => {
+      const res = updateForward();
+      $('emRate').value = Math.ceil(res.hourlyRate);
+      updateEmail();
+      switchTab('Email');
+    });
+
+    $('copyEmailBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('emailOutput').value);
+        $('copyStatus').textContent = 'Copied to clipboard!';
+      } catch {
+        $('emailOutput').select();
+        document.execCommand('copy');
+        $('copyStatus').textContent = 'Copied!';
+      }
+      setTimeout(() => { $('copyStatus').textContent = ''; }, 2400);
+    });
+
+    updateForward();
+    updateReverse();
+    updateEmail();
+  </script>
+</body>
+</html>
